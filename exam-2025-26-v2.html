@@ -26,7 +26,7 @@ textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;backgro
 <p class="sub">48 заданий из второго варианта прошлогоднего теста (36 вопросов; задания на сопоставление разбиты по строкам). Ключ неофициальный, составлен по лекциям и readings.</p>
 <section class="card" id="setup">
 <p class="status" id="status"></p>
-<div class="row"><button class="main" id="all">Весь тест (46)</button><button id="redo" hidden>Ошибки прошлой попытки</button></div>
+<div class="row"><button class="main" id="all">Весь тест (48)</button><button id="redo" hidden>Ошибки прошлой попытки</button></div>
 </section>
 <section class="card" id="quiz" hidden>
 <div class="meta" id="meta"></div><div class="grid" id="grid"></div><p class="q" id="q"></p><p class="hint" id="hint"></p><div id="opts"></div>
@@ -52,7 +52,7 @@ const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const st=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(st(),o)))}catch(e){}};
 function view(n){['setup','quiz','end'].forEach(k=>$(k).hidden=k!==n);if(n!=='end')$('mist').hidden=true;if(n==='setup')status()}
-function status(){const s=st();$('status').textContent=s.clean?'Пройдено на 46/46 ✓':s.best!=null?`Лучший полный проход: ${s.best} из 46. Попыток: ${s.runs||0}.`:'Ещё не проходили.';$('redo').hidden=!(s.last&&s.last.length)}
+function status(){const s=st();$('status').textContent=s.clean?'Пройдено на 48/48 ✓':s.best!=null?`Лучший полный проход: ${s.best} из 48. Попыток: ${s.runs||0}.`:'Ещё не проходили.';$('redo').hidden=!(s.last&&s.last.length)}
 function start(list,isFull){r=mix(list).map(q=>({q,o:mix(q.o.map((t,n)=>({t,c:q.c.includes(n)})))}));ans=r.map(()=>null);pick=r.map(()=>[]);i=0;full=isFull;view('quiz');show()}
 const right=k=>ans[k]!==null&&r[k].o.every((o,n)=>o.c===ans[k].includes(n));
 const corr=it=>it.o.filter(o=>o.c).map(o=>o.t);
